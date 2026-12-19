@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FadeInSection } from "@/components/shared/FadeInSection";
 import { AnimatedCounter } from "@/components/shared/AnimatedCounter";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Stagger, StaggerItem } from "@/components/shared/motion";
 
 type IncubatorLogo = {
   src: string;
@@ -39,9 +40,14 @@ export function StatsSection({ incubatorLogos = [] }: StatsSectionProps) {
             innovation.
           </p>
           {incubatorLogos.length > 0 ? (
-            <ul className="mt-10 flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-10 sm:gap-x-12 md:gap-x-14 md:mt-12">
+            <Stagger
+              as="ul"
+              gap={0.08}
+              className="mt-10 flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-10 sm:gap-x-12 md:gap-x-14 md:mt-12"
+            >
               {incubatorLogos.map((logo) => (
-                <li
+                <StaggerItem
+                  as="li"
                   key={logo.src}
                   className="flex h-12 shrink-0 items-center justify-center sm:h-14 md:h-16"
                 >
@@ -50,13 +56,13 @@ export function StatsSection({ incubatorLogos = [] }: StatsSectionProps) {
                     alt={logo.alt}
                     width={220}
                     height={88}
-                    className="h-10 w-auto max-h-12 max-w-[min(200px,38vw)] object-contain opacity-85 grayscale transition-opacity duration-300 sm:h-12 sm:max-h-14 md:max-h-16 md:hover:opacity-100 md:hover:grayscale-0"
+                    className="h-10 w-auto max-h-12 max-w-[min(200px,38vw)] object-contain opacity-85 grayscale transition-all duration-300 hover:-translate-y-0.5 sm:h-12 sm:max-h-14 md:max-h-16 md:hover:opacity-100 md:hover:grayscale-0"
                     sizes="(max-width: 640px) 160px, 200px"
                     draggable={false}
                   />
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           ) : null}
         </div>
 
@@ -65,11 +71,14 @@ export function StatsSection({ incubatorLogos = [] }: StatsSectionProps) {
           title="Impact you can measure"
           subtitle="A snapshot of engagements we’ve taken from discovery to production: products shipped, teams supported, and partnerships that keep growing after launch."
         />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-5">
+        <Stagger
+          gap={0.08}
+          className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-5"
+        >
           {stats.map((s) => (
-            <div
+            <StaggerItem
               key={s.label}
-              className="rounded-2xl border border-brand-border bg-white p-6 md:p-8 text-center shadow-soft hover:shadow-soft-md transition-shadow duration-300"
+              className="group rounded-2xl border border-brand-border bg-white p-6 md:p-8 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[#0EA5E9]/40 hover:shadow-soft-md"
             >
               <div className="font-display text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#0EA5E9] to-[#06B6D4] bg-clip-text text-transparent">
                 <AnimatedCounter end={s.end} suffix={s.suffix} />
@@ -77,9 +86,9 @@ export function StatsSection({ incubatorLogos = [] }: StatsSectionProps) {
               <p className="mt-2 text-xs md:text-sm text-brand-body font-medium">
                 {s.label}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </FadeInSection>
   );

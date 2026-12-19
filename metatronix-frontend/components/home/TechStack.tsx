@@ -4,6 +4,7 @@ import { useMemo } from "react";
 
 import { FadeInSection } from "@/components/shared/FadeInSection";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Stagger, StaggerItem } from "@/components/shared/motion";
 import type { TechnologyMasterPayload } from "@/lib/sanity/defaults-home";
 import { defaultTechnologyMaster } from "@/lib/sanity/defaults-home";
 import { getTechIcon } from "@/lib/tech-icon-map";
@@ -43,11 +44,14 @@ export function TechStack({ data }: TechStackProps) {
         />
 
         <div className="rounded-2xl border border-brand-border bg-white px-6 py-8 md:px-10 md:py-10 shadow-soft md:shadow-soft-md">
-          <div className="flex flex-wrap justify-center gap-x-9 gap-y-10 perspective-[920px] sm:gap-x-11 md:gap-x-12">
+          <Stagger
+            gap={0.045}
+            className="flex flex-wrap justify-center gap-x-9 gap-y-10 perspective-[920px] sm:gap-x-11 md:gap-x-12"
+          >
             {stackItems.map(({ name, iconKey }) => {
               const Icon = getTechIcon(iconKey);
               return (
-                <div
+                <StaggerItem
                   key={iconKey}
                   title={name}
                   className="group flex shrink-0 flex-col items-center gap-2 text-center max-[380px]:w-[calc(50%-1.25rem)]"
@@ -58,10 +62,10 @@ export function TechStack({ data }: TechStackProps) {
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-muted md:text-[11px]">
                     {name}
                   </span>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </div>
     </FadeInSection>

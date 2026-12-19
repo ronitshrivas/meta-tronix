@@ -16,6 +16,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const lastY = useRef(0);
   const frame = useRef<number | null>(null);
 
@@ -31,6 +32,7 @@ export function Navbar() {
     frame.current = requestAnimationFrame(() => {
       frame.current = null;
       const y = window.scrollY;
+      setScrolled(y > 4);
 
       if (open) {
         setHidden(false);
@@ -79,9 +81,11 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 overflow-visible border-b border-brand-border bg-white shadow-soft transition-transform duration-300 ease-[cubic-bezier(0.21,0.47,0.32,1)] will-change-transform ${
-        hidden ? "-translate-y-full pointer-events-none" : "translate-y-0"
-      }`}
+      className={`fixed top-0 inset-x-0 z-50 overflow-visible border-b bg-white/80 backdrop-blur-md backdrop-saturate-150 transition-[transform,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.21,0.47,0.32,1)] will-change-transform supports-[backdrop-filter]:bg-white/70 ${
+        scrolled
+          ? "border-brand-border shadow-soft-md"
+          : "border-transparent shadow-none"
+      } ${hidden ? "-translate-y-full pointer-events-none" : "translate-y-0"}`}
     >
       <div className="max-w-7xl mx-auto px-6 py-2 md:py-3 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div className="col-start-1 row-start-1 justify-self-start flex shrink-0 items-center">
